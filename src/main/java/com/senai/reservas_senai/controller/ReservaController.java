@@ -2,6 +2,7 @@ package com.senai.reservas_senai.controller;
 
 import com.senai.reservas_senai.model.Reserva;
 import com.senai.reservas_senai.service.ReservaService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -11,6 +12,8 @@ import java.util.List;
 @CrossOrigin("*")
 
 public class ReservaController {
+
+    @Autowired
     private ReservaService service;
 
     @PostMapping

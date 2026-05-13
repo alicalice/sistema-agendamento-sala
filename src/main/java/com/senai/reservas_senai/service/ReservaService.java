@@ -2,11 +2,17 @@ package com.senai.reservas_senai.service;
 
 import com.senai.reservas_senai.model.Reserva;
 import com.senai.reservas_senai.repository.ReservaRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 
 import java.util.List;
 
+@Service
 public class ReservaService {
 
+
+    @Autowired
     private ReservaRepository repository;
 
     public Reserva salvar(Reserva reserva){
@@ -18,8 +24,10 @@ public class ReservaService {
     }
 
     public Reserva buscarPorId(Long id){
-        return repository.findById(id).orElseThrow(()-> new RuntimeException("Reserva não encontrada!"));
+        return repository.findById(id).
+                orElseThrow(()-> new RuntimeException("Reserva não encontrada!"));
     }
+
     public void deletar(Long id){
         repository.deleteById(id);
     }
